@@ -403,54 +403,40 @@ const repo = 'FY6990076';
     window.addEventListener("load", getLastUpdatedTime);
 </script>
 
-
- <!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
 <p id="totalWordCount"></p>
 <hr>
 <script>
-  function countWords(text) {
-    return text.trim().split(/\s+/).filter(Boolean).length;
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionId, outputId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+    // Split text into words based on spaces and filter out any empty strings
+    const wordArray = text.trim().split(/\s+/);
+    // Count the words
+    const wordCount = wordArray.length;
+    // Return the word count for summing purposes
+    return wordCount;
   }
-
+  // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
-    const main = document.querySelector("main");
-    const abstractHeading = document.getElementById("abstract");
-    const conclusionHeading = document.getElementById("conclusion");
-
-    if (!main || !abstractHeading || !conclusionHeading ||
-        abstractHeading.parentElement !== main || conclusionHeading.parentElement !== main) {
-      throw new Error("Word count section headings or main content not found.");
-    }
-
-    const conclusionParagraph = conclusionHeading.nextElementSibling;
-    if (!conclusionParagraph || conclusionParagraph.tagName !== "P") {
-      throw new Error("Conclusion paragraph not found.");
-    }
-
-    const articleText = [];
-    let withinArticle = false;
-    let reachedConclusion = false;
-    for (const element of main.children) {
-      if (element === abstractHeading) withinArticle = true;
-      if (!withinArticle || element.matches("nav")) continue;
-      articleText.push(element.innerText);
-      if (element === conclusionParagraph) {
-        reachedConclusion = true;
-        break;
-      }
-    }
-
-    if (!reachedConclusion) {
-      throw new Error("Conclusion paragraph is not after the abstract in the main content.");
-    }
-
-    const total = countWords(articleText.join(" "));
-    document.getElementById("totalWordCount").innerText = `Total word count: ${total}`;
+    // Calculate word count for each section and accumulate the total
+    const abstractCount = displayWordCount("abstract_InText");
+    const introductionCount = displayWordCount("introduction_InText");
+    const advantagesCount = displayWordCount("advantages_InText");
+    const abstractCount = displayWordCount("abstract_InText");
+    const alternativesCount = displayWordCount("alternatives_InText");
+    const hydrogenCount = displayWordCount("hydrogen_InText");
+    const hybridCount = displayWordCount("hybrid_InText");
+    const conclusionCount = displayWordCount("conclusion_InText");
+    // Calculate the sum of all selected sections
+    const totalWordCount = abstractCount + IntroductionCount + advantagesCount + alternativesCount + hydrogenCount + hybridCount + conclusionCount
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
-
-  window.addEventListener("load", displayTotalWordCount);
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
 </script>
-
