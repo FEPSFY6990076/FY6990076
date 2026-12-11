@@ -427,13 +427,12 @@ const repo = 'FY6990076';
     const abstractCount = displayWordCount("abstract_InText");
     const introductionCount = displayWordCount("introduction_InText");
     const advantagesCount = displayWordCount("advantages_InText");
-    const abstractCount = displayWordCount("abstract_InText");
     const alternativesCount = displayWordCount("alternatives_InText");
     const hydrogenCount = displayWordCount("hydrogen_InText");
     const hybridCount = displayWordCount("hybrid_InText");
     const conclusionCount = displayWordCount("conclusion_InText");
     // Calculate the sum of all selected sections
-    const totalWordCount = abstractCount + IntroductionCount + advantagesCount + alternativesCount + hydrogenCount + hybridCount + conclusionCount
+    const totalWordCount = abstractCount + introductionCount + advantagesCount + alternativesCount + hydrogenCount + hybridCount + conclusionCount
     // Display the total word count
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
