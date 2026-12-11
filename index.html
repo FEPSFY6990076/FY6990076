@@ -416,13 +416,14 @@ const repo = 'FY6990076';
   }
 
   function displayTotalWordCount() {
+    const articleHeader = document.querySelector("header");
     const main = document.querySelector("main");
     const abstractHeading = document.getElementById("abstract");
     const conclusionHeading = document.getElementById("conclusion");
 
-    if (!main || !abstractHeading || !conclusionHeading ||
+    if (!articleHeader || !main || !abstractHeading || !conclusionHeading ||
         abstractHeading.parentElement !== main || conclusionHeading.parentElement !== main) {
-      throw new Error("Word count section headings or main content not found.");
+      throw new Error("Article header, word count section headings, or main content not found.");
     }
 
     const conclusionParagraph = conclusionHeading.nextElementSibling;
@@ -430,7 +431,7 @@ const repo = 'FY6990076';
       throw new Error("Conclusion paragraph not found.");
     }
 
-    const articleText = [];
+    const articleText = [articleHeader.innerText];
     let withinArticle = false;
     let reachedConclusion = false;
     for (const element of main.children) {
