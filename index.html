@@ -430,28 +430,24 @@ const repo = 'FY6990076';
       throw new Error("Conclusion paragraph not found.");
     }
 
-    const paragraphs = [];
+    const articleText = [];
     let withinArticle = false;
     let reachedConclusion = false;
     for (const element of main.children) {
-      if (element === abstractHeading) {
-        withinArticle = true;
-        continue;
-      }
-      if (!withinArticle) continue;
-      if (element === conclusionHeading) {
-        paragraphs.push(conclusionParagraph.innerText);
+      if (element === abstractHeading) withinArticle = true;
+      if (!withinArticle || element.matches("nav")) continue;
+      articleText.push(element.innerText);
+      if (element === conclusionParagraph) {
         reachedConclusion = true;
         break;
       }
-      if (element.tagName === "P") paragraphs.push(element.innerText);
     }
 
     if (!reachedConclusion) {
-      throw new Error("Conclusion heading is not after the abstract in the main content.");
+      throw new Error("Conclusion paragraph is not after the abstract in the main content.");
     }
 
-    const total = countWords(paragraphs.join(" "));
+    const total = countWords(articleText.join(" "));
     document.getElementById("totalWordCount").innerText = `Total word count: ${total}`;
   }
 
