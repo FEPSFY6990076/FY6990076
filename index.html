@@ -416,22 +416,42 @@ const repo = 'FY6990076';
   }
 
   function displayTotalWordCount() {
-    const introduction = document.querySelector("#introduction + p");
-    const analysisHeading = document.getElementById("advantages");
-    const alternativesHeading = document.getElementById("alternatives");
+    const main = document.querySelector("main");
+    const abstractHeading = document.getElementById("abstract");
+    const conclusionHeading = document.getElementById("conclusion");
 
-    if (!introduction || !analysisHeading || !alternativesHeading) {
-      throw new Error("Word count section headings or introduction paragraph not found.");
+    if (!main || !abstractHeading || !conclusionHeading ||
+        abstractHeading.parentElement !== main || conclusionHeading.parentElement !== main) {
+      throw new Error("Word count section headings or main content not found.");
     }
 
-    let analysisText = "";
-    for (let element = analysisHeading.nextElementSibling;
-         element && element !== alternativesHeading;
-         element = element.nextElementSibling) {
-      analysisText += " " + element.innerText;
+    const conclusionParagraph = conclusionHeading.nextElementSibling;
+    if (!conclusionParagraph || conclusionParagraph.tagName !== "P") {
+      throw new Error("Conclusion paragraph not found.");
     }
 
-    const total = countWords(introduction.innerText) + countWords(analysisText);
+    const paragraphs = [];
+    let withinArticle = false;
+    let reachedConclusion = false;
+    for (const element of main.children) {
+      if (element === abstractHeading) {
+        withinArticle = true;
+        continue;
+      }
+      if (!withinArticle) continue;
+      if (element === conclusionHeading) {
+        paragraphs.push(conclusionParagraph.innerText);
+        reachedConclusion = true;
+        break;
+      }
+      if (element.tagName === "P") paragraphs.push(element.innerText);
+    }
+
+    if (!reachedConclusion) {
+      throw new Error("Conclusion heading is not after the abstract in the main content.");
+    }
+
+    const total = countWords(paragraphs.join(" "));
     document.getElementById("totalWordCount").innerText = `Total word count: ${total}`;
   }
 
