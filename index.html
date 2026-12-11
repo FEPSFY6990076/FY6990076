@@ -57,6 +57,14 @@
             margin-bottom: 18px;
         }
 
+        #totalWordCount {
+            max-width: 940px;
+            margin: 20px auto 0;
+            padding: 10px 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
         a {
             color: #1769aa;
         }
@@ -410,32 +418,22 @@ const repo = 'FY6990076';
 <p id="totalWordCount"></p>
 <hr>
 <script>
-  // Function to calculate and display word count for a specified section
-  function displayWordCount(sectionId, outputId) {
-    // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
-    // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
-    // Count the words
-    const wordCount = wordArray.length;
-    // Return the word count for summing purposes
-    return wordCount;
-  }
-  // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const abstractCount = displayWordCount("abstract_InText");
-    const introductionCount = displayWordCount("introduction_InText");
-    const advantagesCount = displayWordCount("advantages_InText");
-    const alternativesCount = displayWordCount("alternatives_InText");
-    const hydrogenCount = displayWordCount("hydrogen_InText");
-    const hybridCount = displayWordCount("hybrid_InText");
-    const conclusionCount = displayWordCount("conclusion_InText");
-    // Calculate the sum of all selected sections
-    const totalWordCount = abstractCount + introductionCount + advantagesCount + alternativesCount + hydrogenCount + hybridCount + conclusionCount
-    // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    const paragraphs = document.querySelectorAll("main p");
+    let totalWordCount = 0;
+
+    paragraphs.forEach((paragraph) => {
+      if (paragraph.closest(".table-of-contents, #references, .references-list")) {
+        return;
+      }
+
+      const words = paragraph.textContent.trim().match(/[\p{L}\p{N}]+(?:[''-][\p{L}\p{N}]+)*/gu);
+      totalWordCount += words ? words.length : 0;
+    });
+
+    document.getElementById("totalWordCount").textContent =
+      `Total word count: ${totalWordCount}`;
   }
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+
+  document.addEventListener("DOMContentLoaded", displayTotalWordCount);
 </script>
